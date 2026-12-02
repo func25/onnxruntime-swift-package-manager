@@ -1,3 +1,23 @@
+# Swift Package Manager for ONNX Runtime (mirror)
+
+This is a mirror of Microsoft's [onnxruntime-swift-package-manager](https://github.com/microsoft/onnxruntime-swift-package-manager)
+(MIT License, see `LICENSE`), kept because the original repository is no longer available (404) and its binaries at
+`download.onnxruntime.ai` cannot be downloaded (certificate error), so packages pinned to it no longer build.
+
+- History: Microsoft's own, unchanged, up to the `1.24.2` release, commit `b7fb7f7dea8a2469e6335d95a61b8f36d0dc83b2`
+  ("Update ORT to 1.24.2 (#43)"). The same commit, with the same tree, is in other independent mirrors.
+- One commit on top: `Package.swift` downloads the two binary targets from this repository's release
+  [`1.24.2-func25.1`](https://github.com/func25/onnxruntime-swift-package-manager/releases/tag/1.24.2-func25.1)
+  instead of `download.onnxruntime.ai`. The checksums are Microsoft's, unchanged, and the files match them exactly:
+  - `pod-archive-onnxruntime-c-1.24.2.zip`: `f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54`
+  - `pod-archive-onnxruntime-extensions-c-0.13.0.zip`: `346522d1171d4c99cb0908fa8e4e9330a4a6aad39cd83ce36eb654437b33e6b5`
+
+Use it with `.package(url: "https://github.com/func25/onnxruntime-swift-package-manager", exact: "1.24.2-func25.1")`.
+
+The original README follows.
+
+---
+
 # Swift Package Manager for ONNX Runtime
 
 A light-weight repository for providing [Swift Package Manager (SPM)](https://www.swift.org/package-manager/) support for [ONNXRuntime](https://github.com/microsoft/onnxruntime). The ONNX Runtime native package is included as a binary dependency of the SPM package.
